@@ -1,5 +1,7 @@
-bin/
-obj/
+*.o
 *.exe
 *.layout
 *.depend
+bin/
+obj/
+cscope*
