@@ -1,4 +1,4 @@
-entregame este readme en ingles: # 🔊 Simulador Acústico Híbrido: Ray Tracing + Radiosidad
+# 🔊 Simulador Acústico Híbrido: Ray Tracing + Radiosidad
 
 <div align="center">
   <img src="https://img.shields.io/badge/Language-C++17-blue.svg?style=for-the-badge&logo=c%2B%2B" />
