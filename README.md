@@ -70,7 +70,7 @@ El sistema detectó un impacto directo en el **Rayo 75** (sin rebotes previos). 
 Al procesar los datos exportados (`DatRecep.txt`), se obtiene la curva de energía recibida en el oyente a lo largo del tiempo.
 
 <div align="center">
-<img src="grafica_energia.png" width="70%" alt="Gráfica de Energía vs Tiempo">
+<img src="DatReceo_0_0_0.png" width="70%" alt="Gráfica de Energía vs Tiempo">
 </div>
 
 * **Pico Inicial:** Corresponde al sonido directo (aprox. 6-7ms).
@@ -85,7 +85,7 @@ Al procesar los datos exportados (`DatRecep.txt`), se obtiene la curva de energ�
 | --- | --- |
 | `main.cpp` | **Entry Point:** Configuración de OpenGL, cámara, luces y bucle de simulación. |
 | `cabecera.h` | **Core Engine:** Contiene la lógica física. Clases `RayTracing`, `DiffuseSystem`, `Room`, `Source`, `Receptor`. |
-| `Data/` | Carpeta de salida donde se guardan las matrices (`MatEnergia.txt`, etc.). |
+| `Data/` | Carpeta de salida donde se guardan las matrices (`MatEnergia.txt`, `MatTiempo.txt` y `MatPorcentaje.txt`.). |
 | `Ambiente 3D v6.cbp` | Archivo de proyecto para abrir directamente en **Code::Blocks**. |
 
 ---
@@ -101,8 +101,7 @@ Al procesar los datos exportados (`DatRecep.txt`), se obtiene la curva de energ�
 
 1. **Clonar el repositorio:**
 ```bash
-git clone [https://github.com/sindkz/Simulacion-Acustica-Hibrida.git](https://github.com/sindkz/Simulacion-Acustica-Hibrida.git)
-
+git clone https://github.com/sindkz/Simulacion-Acustica-Hibrida.git
 ```
 
 
@@ -130,10 +129,10 @@ git clone [https://github.com/sindkz/Simulacion-Acustica-Hibrida.git](https://gi
 **Wilson Inga**
 
 * *Ingeniería de Software / Simulación Computacional*
-* [GitHub Profile](https://www.google.com/search?q=https://github.com/sindkz)
+* [GitHub Profile](https://github.com/sindkz)
 
 ---
 
 <p align="center">
-<sub>Este proyecto fue desarrollado con fines académicos para la asignatura de Simulación.</sub>
+<sub>Este proyecto fue desarrollado con fines académicos para la asignatura de Modelos y Simulación.</sub>
 </p>
