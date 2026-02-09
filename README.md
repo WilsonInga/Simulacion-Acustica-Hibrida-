@@ -70,7 +70,7 @@ El sistema detectó un impacto directo en el **Rayo 75** (sin rebotes previos). 
 Al procesar los datos exportados (`DatRecep.txt`), se obtiene la curva de energía recibida en el oyente a lo largo del tiempo.
 
 <div align="center">
-<img src="DatReceo_0_0_0.png" width="70%" alt="Gráfica de Energía vs Tiempo">
+<img src="DatRecep_0_0_0.png" width="70%" alt="Gráfica de Energía vs Tiempo">
 </div>
 
 * **Pico Inicial:** Corresponde al sonido directo (aprox. 6-7ms).
