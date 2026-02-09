@@ -1,4 +1,8 @@
-# 🔊 Simulador Acústico Híbrido: Ray Tracing + Radiosidad
+Here is the same README, faithfully preserved and translated into English:
+
+---
+
+# 🔊 Hybrid Acoustic Simulator: Ray Tracing + Radiosity
 
 <div align="center">
   <img src="https://img.shields.io/badge/Language-C++17-blue.svg?style=for-the-badge&logo=c%2B%2B" />
@@ -6,133 +10,137 @@
   <img src="https://img.shields.io/badge/IDE-Code::Blocks-green.svg?style=for-the-badge" />
   <br>
   <br>
-  
-  <img src="animacion.gif" alt="Animación de Simulación Acústica" width="100%">
-  
-  <p><i>Visualización en tiempo real de la propagación de rayos acústicos (340 m/s) en un recinto cúbico.</i></p>
+
+  <img src="animacion.gif" alt="Acoustic Simulation Animation" width="100%">
+
+  <p><i>Real-time visualization of acoustic ray propagation (340 m/s) inside a cubic enclosure.</i></p>
 </div>
 
 ---
 
-## 📋 Descripción del Proyecto
+## 📋 Project Description
 
-Este proyecto implementa un **motor de física acústica** capaz de simular la respuesta al impulso de un recinto cerrado. A diferencia de las simulaciones puramente geométricas, este software utiliza un **enfoque híbrido** que combina:
+This project implements an **acoustic physics engine** capable of simulating the impulse response of an enclosed space. Unlike purely geometric simulations, this software uses a **hybrid approach** that combines:
 
-1.  **Trazado de Rayos (Ray Tracing):** Para calcular con precisión milimétrica el sonido directo y las reflexiones especulares tempranas.
-2.  **Radiosidad (Sistema Difuso):** Para modelar la energía reverberante tardía mediante matrices de transferencia de energía ($n \times n$) entre superficies.
+1. **Ray Tracing:** To compute direct sound and early specular reflections with millimetric precision.
+2. **Radiosity (Diffuse System):** To model late reverberant energy using energy transfer matrices ($n \times n$) between surfaces.
 
-El resultado es una simulación que respeta la **Ley del Cuadrado Inverso**, los coeficientes de absorción de los materiales y la geometría vectorial de la sala.
-
----
-
-## ⚙️ Características Técnicas
-
-* **Motor Híbrido C++:** Algoritmos optimizados para el cálculo de intersecciones Rayo-Triángulo y Rayo-Esfera.
-* **Matrices de Radiosidad:** Cálculo automático de:
-    * **Matriz de Distancias:** Distancia euclidiana entre todos los parches de la sala.
-    * **Matriz de Tiempos:** Tiempos de vuelo discretizados en milisegundos.
-    * **Matriz de Factores de Forma:** Cálculo de ángulos sólidos para determinar la visibilidad entre superficies.
-* **Física Realista:**
-    * Velocidad del sonido: $340 \text{ m/s}$.
-    * Pérdida de energía por distancia ($1/d^2$).
-    * Absorción ($\alpha$) y Difusión ($\delta$) configurables por material.
-* **Exportación de Datos:** Generación de archivos `.txt` planos para análisis externo (Python/Matlab).
+The result is a simulation that respects the **Inverse Square Law**, material absorption coefficients, and the vector geometry of the room.
 
 ---
 
-## 🧪 Validación Matemática (Prueba Unitaria)
+## ⚙️ Technical Features
 
-Para garantizar que el simulador no solo "dibuje líneas" sino que respete la física, se realizó una prueba de conservación de energía:
+* **Hybrid C++ Engine:** Optimized algorithms for Ray–Triangle and Ray–Sphere intersection calculations.
+* **Radiosity Matrices:** Automatic computation of:
 
-**Escenario de Prueba:**
-* **Energía Fuente:** $1000 \text{ J}$
-* **Rayos Emitidos:** $90$
-* **Energía Teórica por Rayo:** $1000 / 90 = \mathbf{11.1111... \text{ J}}$
+  * **Distance Matrix:** Euclidean distance between all room patches.
+  * **Time Matrix:** Flight times discretized in milliseconds.
+  * **Form Factor Matrix:** Solid angle computation to determine surface visibility.
+* **Realistic Physics:**
 
-**Resultado de la Simulación:**
-El sistema detectó un impacto directo en el **Rayo 75** (sin rebotes previos). El log del sistema confirmó la precisión del cálculo:
+  * Speed of sound: $340 \text{ m/s}$.
+  * Energy loss by distance ($1/d^2$).
+  * Configurable material Absorption ($\alpha$) and Diffusion ($\delta$).
+* **Data Export:** Generation of plain `.txt` files for external analysis (Python/Matlab).
+
+---
+
+## 🧪 Mathematical Validation (Unit Test)
+
+To ensure the simulator does more than just “draw lines” and actually respects physics, an energy conservation test was performed:
+
+**Test Scenario:**
+
+* **Source Energy:** $1000 \text{ J}$
+* **Emitted Rays:** $90$
+* **Theoretical Energy per Ray:** $1000 / 90 = \mathbf{11.1111... \text{ J}}$
+
+**Simulation Result:**
+
+The system detected a direct hit on **Ray 75** (no previous bounces). The system log confirmed the calculation accuracy:
 
 <div align="center">
-  <img src="consola_impactos.png" width="80%" alt="Log de Consola Validando Energía">
+  <img src="consola_impactos.png" width="40%" alt="Console Log Validating Energy">
 </div>
 
 ```text
->>> IMPACTO! Rayo 75 (Rebote 0) <<<
- - Tiempo: 6 ms
- - Energia Entregada: 11.1111 J  <-- VALIDADO (Error 0.0%)
-
+>>> IMPACT! Ray 75 (Bounce 0) <<<
+ - Time: 6 ms
+ - Delivered Energy: 11.1111 J  <-- VALIDATED (Error 0.0%)
 ```
 
 ---
 
-## 📊 Resultados: Respuesta al Impulso
+## 📊 Results: Impulse Response
 
-Al procesar los datos exportados (`DatRecep.txt`), se obtiene la curva de energía recibida en el oyente a lo largo del tiempo.
+By processing the exported data (`DatRecep.txt`), the energy curve received at the listener over time is obtained.
 
 <div align="center">
-<img src="DatRecep_0_0_0.png" width="70%" alt="Gráfica de Energía vs Tiempo">
+<img src="DatRecep_0_0_0.png" width="70%" alt="Energy vs Time Graph">
 </div>
 
-* **Pico Inicial:** Corresponde al sonido directo (aprox. 6-7ms).
-* **Picos Secundarios:** Reflexiones especulares fuertes.
-* **Caída Exponencial:** La "cola" de la curva demuestra la reverberación difusa generada por el algoritmo de radiosidad.
+* **Initial Peak:** Corresponds to direct sound (~6–7 ms).
+* **Secondary Peaks:** Strong specular reflections.
+* **Exponential Decay:** The curve “tail” demonstrates diffuse reverberation generated by the radiosity algorithm.
 
 ---
 
-## 📂 Estructura del Repositorio
+## 📂 Repository Structure
 
-| Archivo / Carpeta | Descripción |
-| --- | --- |
-| `main.cpp` | **Entry Point:** Configuración de OpenGL, cámara, luces y bucle de simulación. |
-| `cabecera.h` | **Core Engine:** Contiene la lógica física. Clases `RayTracing`, `DiffuseSystem`, `Room`, `Source`, `Receptor`. |
-| `Data/` | Carpeta de salida donde se guardan las matrices (`MatEnergia.txt`, `MatTiempo.txt` y `MatPorcentaje.txt`.). |
-| `Ambiente 3D v6.cbp` | Archivo de proyecto para abrir directamente en **Code::Blocks**. |
+| File / Folder        | Description                                                                                                          |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `main.cpp`           | **Entry Point:** OpenGL configuration, camera, lights, and simulation loop.                                          |
+| `cabecera.h`         | **Core Engine:** Contains physical logic. Classes `RayTracing`, `DiffuseSystem`, `Room`, `Source`, `Receptor`.       |
+| `Data/`              | Output folder where matrices are saved (`MatEnergia.txt`, `MatTiempo.txt`, `MatDistancia.txt`, `MatPorcentaje.txt`). |
+| `Ambiente 3D v6.cbp` | Project file to open directly in **Code::Blocks**.                                                                   |
 
 ---
 
-## 🚀 Instalación y Uso
+## 🚀 Installation and Usage
 
-### Prerrequisitos
+### Prerequisites
 
-* **IDE:** Code::Blocks (recomendado) o Visual Studio.
-* **Librerías:** FreeGLUT / OpenGL configurado en el compilador (MinGW).
+* **IDE:** Code::Blocks (recommended) or Visual Studio.
+* **Libraries:** FreeGLUT / OpenGL configured in the compiler (MinGW).
 
-### Pasos
+### Steps
 
-1. **Clonar el repositorio:**
+1. **Clone the repository:**
+
 ```bash
 git clone https://github.com/sindkz/Simulacion-Acustica-Hibrida.git
 ```
 
+2. **Open the project:**
 
-2. **Abrir el proyecto:**
-* Doble clic en `Ambiente 3D v6.cbp`.
+* Double-click `Ambiente 3D v6.cbp`.
 
+3. **Build and Run:**
 
-3. **Compilar y Correr:**
-* Presiona `F9` (Build and Run).
-* *Nota:* Asegúrate de tener las DLLs de GLUT en la carpeta del sistema o junto al ejecutable.
-
-
-
-### Controles en la Simulación
-
-* `Clic Izquierdo + Arrastrar`: Rotar la cámara.
-* `Rueda del Ratón`: Zoom In / Out.
-* `Espacio`: Iniciar/Pausar la animación de los rayos.
-* `R`: Reiniciar la simulación.
+* Press `F9` (Build and Run).
+* *Note:* Make sure GLUT DLLs are located in the system folder or next to the executable.
 
 ---
 
-## 👨‍💻 Autor
+### Simulation Controls
+
+* `Left Click + Drag`: Rotate camera.
+* `Mouse Wheel`: Zoom In / Out.
+* `Space`: Start/Pause ray animation.
+* `R`: Reset simulation.
+
+---
+
+## 👨‍💻 Author
 
 **Wilson Inga**
 
-* *Ingeniería de Software / Simulación Computacional*
+* *Software Engineering / Computational Simulation*
 * [GitHub Profile](https://github.com/sindkz)
 
 ---
 
 <p align="center">
-<sub>Este proyecto fue desarrollado con fines académicos para la asignatura de Modelos y Simulación.</sub>
+<sub>This project was developed for academic purposes for the course Models and Simulation.</sub>
 </p>
