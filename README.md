@@ -1,8 +1,4 @@
-Here is the same README, faithfully preserved and translated into English:
-
----
-
-# 🔊 Hybrid Acoustic Simulator: Ray Tracing + Radiosity
+# ⚡ Hybrid Acoustic Simulator: Ray Tracing + Radiosity
 
 <div align="center">
   <img src="https://img.shields.io/badge/Language-C++17-blue.svg?style=for-the-badge&logo=c%2B%2B" />
