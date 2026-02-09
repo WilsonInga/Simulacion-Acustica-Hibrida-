@@ -132,9 +132,6 @@ git clone https://github.com/sindkz/Simulacion-Acustica-Hibrida.git
 
 **Wilson Inga**
 
-* *Software Engineering / Computational Simulation*
-* [GitHub Profile](https://github.com/sindkz)
-
 ---
 
 <p align="center">
