@@ -7,7 +7,7 @@
   <br>
   <br>
 
-  <img src="images/animacion.gifanimacion.gif" alt="Acoustic Simulation Animation" width="100%">
+  <img src="images/animacion.gif" alt="Acoustic Simulation Animation" width="100%">
 
   <p><i>Real-time visualization of acoustic ray propagation (340 m/s) inside a cubic enclosure.</i></p>
 </div>
@@ -57,7 +57,7 @@ To ensure the simulator does more than just “draw lines” and actually respec
 The system detected a direct hit on **Ray 75** (no previous bounces). The system log confirmed the calculation accuracy:
 
 <div align="center">
-  <img src="images/consola_impactos.pngconsola_impactos.png" width="40%" alt="Console Log Validating Energy">
+  <img src="images/consola_impactos.png" width="40%" alt="Console Log Validating Energy">
 </div>
 
 ```text
@@ -73,7 +73,7 @@ The system detected a direct hit on **Ray 75** (no previous bounces). The system
 By processing the exported data (`DatRecep.txt`), the energy curve received at the listener over time is obtained.
 
 <div align="center">
-<img src="images/DatRecep_0_0_0.pngDatRecep_0_0_0.png" width="70%" alt="Energy vs Time Graph">
+<img src="images/DatRecep_0_0_0.png" width="70%" alt="Energy vs Time Graph">
 </div>
 
 - **Initial Peak:** Corresponds to direct sound (~6–7 ms).
